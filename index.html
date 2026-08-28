@@ -389,6 +389,107 @@ footer{border-top:1px solid var(--border);padding:48px 0 40px;background:var(--b
   color:var(--text-dim);font-size:13px;
 }
 
+/* ---------- Nav action buttons (cart / account) ---------- */
+.nav-actions{display:flex;gap:8px;margin-inline-start:8px;flex-shrink:0}
+.icon-btn{position:relative;background:var(--bg-card);border:1px solid var(--border);border-radius:999px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text);flex-shrink:0;transition:all .2s;font-family:inherit}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.icon-btn svg{width:17px;height:17px}
+.icon-btn.logged::after{content:'';position:absolute;top:6px;inset-inline-end:6px;width:8px;height:8px;border-radius:50%;background:var(--green);border:2px solid var(--bg)}
+.cart-badge{position:absolute;top:-5px;inset-inline-end:-5px;background:var(--gold);color:#000;font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.cart-badge.bump{animation:bump .4s ease}
+.p-actions{display:flex;gap:8px}
+.p-actions .btn{flex:1}
+.share-mini{width:46px;border-radius:12px;background:var(--bg-panel);border:1px solid var(--border);color:var(--text-dim);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:inherit;transition:all .2s}
+.share-mini:hover{border-color:var(--accent);color:var(--accent)}
+@keyframes flashP{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 4px rgba(217,160,91,.55)}}
+.p-card.flash{animation:flashP 1.2s ease 3;border-color:var(--gold)}
+.share-site-btn{background:var(--bg-card);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:7px 16px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s}
+.share-site-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- Cart drawer ---------- */
+.drawer-overlay{position:fixed;inset:0;z-index:1500;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer-overlay.show{opacity:1;pointer-events:auto}
+.cart-drawer{position:fixed;top:0;inset-inline-end:0;height:100dvh;width:min(400px,92vw);background:var(--bg-panel);border-inline-start:1px solid var(--border);z-index:1600;display:flex;flex-direction:column;transform:translateX(calc(100% + 24px));transition:transform .35s ease;box-shadow:-16px 0 60px rgba(0,0,0,.6)}
+html[dir="rtl"] .cart-drawer{transform:translateX(calc(-100% - 24px));box-shadow:16px 0 60px rgba(0,0,0,.6)}
+.cart-drawer.open{transform:none}
+.cd-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--border)}
+.cd-title{font-size:18px;font-weight:800}
+.cd-close{background:none;border:none;color:var(--text-dim);font-size:24px;cursor:pointer;line-height:1;padding:0 4px}
+.cd-close:hover{color:var(--text)}
+.cd-items{flex:1;overflow-y:auto;padding:16px 22px;display:flex;flex-direction:column;gap:12px}
+.cd-item{display:flex;gap:12px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px}
+.cd-thumb{width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.cd-info{flex:1;min-width:0}
+.cd-name{font-size:13.5px;font-weight:600;line-height:1.35}
+.cd-price{font-size:13px;color:var(--gold-strong);font-weight:700;margin-top:4px}
+.cd-ctrl{display:flex;align-items:center;gap:8px;margin-top:8px}
+.qty-btn{width:26px;height:26px;border-radius:8px;background:var(--bg-panel);border:1px solid var(--border);color:var(--text);cursor:pointer;font-weight:700;font-family:inherit;font-size:14px}
+.qty-btn:hover{border-color:var(--accent)}
+.qty-num{font-size:14px;font-weight:700;min-width:20px;text-align:center}
+.cd-remove{background:none;border:none;color:var(--text-dim);font-size:12px;cursor:pointer;margin-inline-start:auto;text-decoration:underline;font-family:inherit}
+.cd-remove:hover{color:var(--red)}
+.cd-empty{text-align:center;padding:60px 20px;color:var(--text-dim)}
+.cd-empty .big{font-size:46px;margin-bottom:12px}
+.cd-foot{border-top:1px solid var(--border);padding:18px 22px;background:var(--bg-card)}
+.cd-row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.cd-row .v{font-weight:700}
+.cd-row.total{margin:8px 0 4px}
+.cd-row.total .v{font-size:21px;font-weight:800;color:var(--gold-strong)}
+.cd-foot .btn{width:100%;justify-content:center;margin-top:10px}
+
+/* ---------- Generic modal (checkout / account / share) ---------- */
+.ovl{position:fixed;inset:0;z-index:1800;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+.ovl.show{display:flex}
+.big-modal{background:var(--bg-panel);border:1px solid var(--border);border-radius:20px;max-width:520px;width:100%;max-height:88vh;overflow-y:auto;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,.7)}
+.bm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.bm-title{font-size:20px;font-weight:800}
+.bm-sub{font-size:13px;color:var(--gold-strong);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin:18px 0 10px}
+.form-grid{display:flex;flex-direction:column;gap:12px}
+.field label{font-size:12.5px;color:var(--text-dim);font-weight:600;display:block;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-size:14px;font-family:inherit;outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.field input.err,.field select.err,.field textarea.err{border-color:var(--red)}
+.pay-group{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pay-opt{display:flex;align-items:center;gap:10px;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:13.5px;font-weight:600;transition:all .2s}
+.pay-opt:hover{border-color:var(--text-dim)}
+.pay-opt.selected{border-color:var(--accent);background:rgba(29,155,240,.08)}
+.pay-opt .p-ic{font-size:19px}
+.pay-note{font-size:12.5px;color:var(--text-dim);margin-top:12px;line-height:1.5}
+.order-note{background:rgba(217,160,91,.08);border:1px solid rgba(217,160,91,.3);border-radius:10px;padding:11px 14px;font-size:12.5px;color:var(--gold2);margin:14px 0;line-height:1.5}
+.success-view{text-align:center;padding:14px 0}
+.success-view .big{font-size:54px;margin-bottom:10px}
+.success-view h3{font-size:22px;font-weight:800;margin-bottom:8px}
+.success-view p{color:var(--text-dim);font-size:14px}
+.order-id-box{display:inline-block;background:var(--bg-card);border:1px dashed var(--border);border-radius:10px;padding:10px 18px;font-family:'JetBrains Mono',Consolas,monospace;font-size:14px;margin:14px 0}
+.dim-note{font-size:12.5px;color:var(--text-dim);margin-bottom:16px}
+/* auth */
+.auth-tabs{display:flex;background:var(--bg-card);border-radius:12px;padding:4px;margin-bottom:18px}
+.auth-tabs button{flex:1;background:none;border:none;color:var(--text-dim);padding:9px;font-size:14px;font-weight:700;border-radius:9px;cursor:pointer;font-family:inherit;transition:all .2s}
+.auth-tabs button.active{background:var(--accent);color:#fff}
+.demo-note{font-size:11.5px;color:var(--text-dim);text-align:center;margin-top:12px}
+.acct-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.acct-avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#8a5a2b);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;flex-shrink:0}
+.acct-name{font-size:18px;font-weight:800}
+.acct-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.acct-stat{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.acct-stat .v{font-size:24px;font-weight:800;color:var(--gold-strong)}
+.acct-stat .k{font-size:12px;color:var(--text-dim);margin-top:2px}
+.acct-orders{max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.ord-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:12.5px}
+.ord-row .oid{font-family:'JetBrains Mono',Consolas,monospace;color:var(--gold2)}
+.ord-row .ost{color:var(--green);font-weight:700;font-size:11px;white-space:nowrap}
+/* share */
+.share-qr{background:#fff;border-radius:14px;padding:10px;width:172px;margin:4px auto 10px}
+.share-qr img{width:100%;display:block;min-height:152px}
+.share-hint{text-align:center;font-size:12.5px;color:var(--text-dim);margin-bottom:16px}
+.share-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.share-ch{display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid var(--border);background:var(--bg-card);border-radius:12px;padding:12px;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--text);font-family:inherit;transition:all .2s}
+.share-ch:hover{border-color:var(--accent);transform:translateY(-1px)}
+.share-ch .ic{font-size:15px;font-weight:800}
+.sc-f{color:#1877f2}.sc-x{color:#e7e9ea}.sc-in{color:#0a66c2}.sc-wa{color:#25d366}
+@media(max-width:480px){.pay-group{grid-template-columns:1fr}}
+
 /* ---------- Toast ---------- */
 .toast{
   position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);
@@ -482,6 +583,15 @@ footer{border-top:1px solid var(--border);padding:48px 0 40px;background:var(--b
     <a href="#intel" data-i18n="nav.intel">Intelligence</a>
     <a href="#subscribe" data-i18n="nav.contact">Contact</a>
   </div>
+  <div class="nav-actions">
+    <button class="icon-btn" id="accountBtn" onclick="openAccount()" aria-label="Account" title="Account" data-i18n-title="nav.account">
+      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="icon-btn" id="cartBtn" onclick="openCart()" aria-label="Shopping cart" title="Shopping cart" data-i18n-title="nav.cart">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.6 12.6a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 8H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.6" fill="currentColor"/><circle cx="18" cy="20" r="1.6" fill="currentColor"/></svg>
+      <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+    </button>
+  </div>
   <div class="lang-switch">
     <button id="langBtn" onclick="toggleLangMenu(event)" aria-haspopup="true">
       <span id="langBtnLabel">EN</span>
@@ -565,7 +675,7 @@ footer{border-top:1px solid var(--border);padding:48px 0 40px;background:var(--b
       <p data-i18n="shop.lead">Tissue-culture grown, climate-resilient seedlings — plus the aeroponic systems, nutrients and derivatives to build your own coffee farm.</p>
     </div>
     <div class="product-grid">
-      <div class="p-card">
+      <div class="p-card" id="p1">
         <div class="p-thumb pt-1">
           <span class="icon" title="Seedling" data-i18n-title="shop.p1.icon" data-i18n-title-attr>🌱</span>
           <span class="p-badge" data-i18n="shop.badge.hot">BESTSELLER</span>
@@ -575,10 +685,15 @@ footer{border-top:1px solid var(--border);padding:48px 0 40px;background:var(--b
           <h3 data-i18n="shop.p1.name">Aeroponic Arabica Seedling — Geisha Line</h3>
           <p data-i18n="shop.p1.desc">Tissue-cultured, disease-free, ready to transplant into aeroponic towers. Fruiting in 18 months.</p>
           <div class="p-price"><span class="amount">$38</span><span class="unit" data-i18n="shop.unit.seedling">/ seedling</span></div>
-          <button class="btn btn-primary" onclick="addToCart('shop.p1.name')" data-i18n="shop.add">Add to Cart</button>
+          <div class="p-actions">
+            <button class="btn btn-primary" onclick="addToCart('shop.p1.name')" data-i18n="shop.add">Add to Cart</button>
+            <button class="share-mini" onclick="openShare('p1')" aria-label="Share" title="Share" data-i18n-title="shop.share">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v10M8 7l4-4 4 4M4 13v6h16v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p2">
         <div class="p-thumb pt-2">
           <span class="icon" title="Equipment" data-i18n-title="shop.p2.icon">🛠️</span>
           <span class="p-badge" data-i18n="shop.badge.new">NEW</span>
@@ -588,10 +703,15 @@ footer{border-top:1px solid var(--border);padding:48px 0 40px;background:var(--b
           <h3 data-i18n="shop.p2.name">Napell Tower-9 Aeroponic System</h3>
           <p data-i18n="shop.p2.desc">9-tier vertical growing tower with IoT sensors, nutrient automation and mobile app control.</p>
           <div class="p-price"><span class="amount">$1,290</span><span class="unit" data-i18n="shop.unit.set">/ set</span></div>
-          <button class="btn btn-primary" onclick="addToCart('shop.p2.name')" data-i18n="shop.add">Add to Cart</button>
+          <div class="p-actions">
+            <button class="btn btn-primary" onclick="addToCart('shop.p2.name')" data-i18n="shop.add">Add to Cart</button>
+            <button class="share-mini" onclick="openShare('p2')" aria-label="Share" title="Share" data-i18n-title="shop.share">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v10M8 7l4-4 4 4M4 13v6h16v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p3">
         <div class="p-thumb pt-3">
           <span class="icon" title="Nutrient" data-i18n-title="shop.p3.icon">🧪</span>
         </div>
@@ -600,10 +720,15 @@ footer{border-top:1px solid var(--border);padding:48px 0 40px;background:var(--b
           <h3 data-i18n="shop.p3.name">Coffee-Spec Nutrient Solution A+B</h3>
           <p data-i18n="shop.p3.desc">Two-part formula optimized for Coffea arabica root development in aeroponic misting systems.</p>
           <div class="p-price"><span class="amount">$24</span><span class="unit" data-i18n="shop.unit.liter">/ liter</span></div>
-          <button class="btn btn-primary" onclick="addToCart('shop.p3.name')" data-i18n="shop.add">Add to Cart</button>
+          <div class="p-actions">
+            <button class="btn btn-primary" onclick="addToCart('shop.p3.name')" data-i18n="shop.add">Add to Cart</button>
+            <button class="share-mini" onclick="openShare('p3')" aria-label="Share" title="Share" data-i18n-title="shop.share">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v10M8 7l4-4 4 4M4 13v6h16v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
         </div>
       </div>
-      <div class="p-card">
+      <div class="p-card" id="p4">
         <div class="p-thumb pt-4">
           <span class="icon" title="Merchandise" data-i18n-title="shop.p4.icon">☕</span>
         </div>
@@ -612,7 +737,12 @@ footer{border-top:1px solid var(--border);padding:48px 0 40px;background:var(--b
           <h3 data-i18n="shop.p4.name">NAPELL Cold-Brew Starter Kit</h3>
           <p data-i18n="shop.p4.desc">Grow-it-yourself gift box: mini seedling, nutrient pods and cold-brew bottle. Perfect for beginners.</p>
           <div class="p-price"><span class="amount">$59</span><span class="unit" data-i18n="shop.unit.kit">/ kit</span></div>
-          <button class="btn btn-primary" onclick="addToCart('shop.p4.name')" data-i18n="shop.add">Add to Cart</button>
+          <div class="p-actions">
+            <button class="btn btn-primary" onclick="addToCart('shop.p4.name')" data-i18n="shop.add">Add to Cart</button>
+            <button class="share-mini" onclick="openShare('p4')" aria-label="Share" title="Share" data-i18n-title="shop.share">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v10M8 7l4-4 4 4M4 13v6h16v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -784,6 +914,7 @@ footer{border-top:1px solid var(--border);padding:48px 0 40px;background:var(--b
     </div>
     <div class="foot-bottom">
       <span data-i18n="footer.copyright">© 2026 NAPELL Seedlings™. All rights reserved.</span>
+      <button class="share-site-btn" onclick="openShare(null)" data-i18n="share.site">Share NAPELL Seedlings</button>
       <span data-i18n="footer.disclaimer">Futures data shown for information only — not investment advice.</span>
     </div>
   </div>
@@ -791,6 +922,116 @@ footer{border-top:1px solid var(--border);padding:48px 0 40px;background:var(--b
 
 <!-- ============ TOAST ============ -->
 <div class="toast" id="toast"><span class="tick">✓</span><span id="toastMsg"></span></div>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="drawer-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="cd-head">
+    <span class="cd-title" data-i18n="cart.title">Your Cart</span>
+    <button class="cd-close" onclick="closeCart()" aria-label="Close">×</button>
+  </div>
+  <div class="cd-items" id="cartItems"></div>
+  <div class="cd-foot" id="cartFoot">
+    <div class="cd-row"><span data-i18n="cart.subtotal">Subtotal</span><span class="v" id="cartSubtotal">$0.00</span></div>
+    <div class="cd-row total"><span data-i18n="cart.total">Total</span><span class="v" id="cartTotalEl">$0.00</span></div>
+    <div class="cd-row"><span data-i18n="cart.shipping">Shipping</span><span class="v" style="font-weight:400;color:var(--text-dim);font-size:12.5px" data-i18n="cart.shippingFree">Calculated at checkout</span></div>
+    <button class="btn btn-primary" onclick="openCheckout()" data-i18n="cart.checkout">Checkout</button>
+    <button class="btn btn-ghost" onclick="closeCart()" data-i18n="cart.continue">Continue shopping</button>
+  </div>
+</aside>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div class="ovl" id="checkoutOvl">
+  <div class="big-modal">
+    <div class="bm-head"><span class="bm-title" data-i18n="checkout.title">Checkout</span><button class="cd-close" onclick="closeModal('checkoutOvl')" aria-label="Close">×</button></div>
+    <form id="checkoutForm" class="form-grid" novalidate>
+      <div class="bm-sub" data-i18n="checkout.contact">Contact &amp; Shipping</div>
+      <div class="field"><label data-i18n="checkout.name">Full name</label><input id="coName" type="text" autocomplete="name"></div>
+      <div class="field"><label data-i18n="checkout.email">Email address</label><input id="coEmail" type="email" autocomplete="email"></div>
+      <div class="field"><label data-i18n="checkout.country">Country / Region</label>
+        <select id="coCountry">
+          <option value="" data-i18n="country.select">Select…</option>
+          <option value="cn" data-i18n="country.cn">China</option>
+          <option value="hk" data-i18n="country.hk">Hong Kong, China</option>
+          <option value="sa" data-i18n="country.sa">Saudi Arabia</option>
+          <option value="us" data-i18n="country.us">United States</option>
+          <option value="other" data-i18n="country.other">Other</option>
+        </select>
+      </div>
+      <div class="field"><label data-i18n="checkout.address">Shipping address</label><textarea id="coAddr" rows="2"></textarea></div>
+      <div class="bm-sub" data-i18n="checkout.payment">Payment Method</div>
+      <div class="pay-group" id="payGroup">
+        <div class="pay-opt selected" data-pay="wechat" onclick="selectPay('wechat')"><span class="p-ic">💬</span><span data-i18n="pay.wechat">WeChat Pay</span></div>
+        <div class="pay-opt" data-pay="alipay" onclick="selectPay('alipay')"><span class="p-ic">🔵</span><span data-i18n="pay.alipay">Alipay</span></div>
+        <div class="pay-opt" data-pay="card" onclick="selectPay('card')"><span class="p-ic">💳</span><span data-i18n="pay.card">Credit / Debit Card</span></div>
+        <div class="pay-opt" data-pay="fps" onclick="selectPay('fps')"><span class="p-ic">🏦</span><span data-i18n="pay.fps">FPS / Bank Transfer</span></div>
+      </div>
+      <p class="pay-note" id="payNote" data-i18n="checkout.note">Pre-order: after placing your order, our team confirms payment and live-plant shipping eligibility for your region within 24h.</p>
+      <div class="order-note" id="orderSummary"></div>
+      <button type="submit" class="btn btn-primary" id="coSubmit" style="width:100%;justify-content:center" data-i18n="checkout.place">Place Order</button>
+    </form>
+    <div class="success-view" id="checkoutSuccess" style="display:none">
+      <div class="big">🎉</div>
+      <h3 data-i18n="checkout.successTitle">Order Placed!</h3>
+      <p data-i18n="checkout.successNote">Your order has been saved. A confirmation email with payment instructions is on its way.</p>
+      <div class="order-id-box" id="orderIdBox"></div>
+      <p class="dim-note" id="successItems"></p>
+      <button class="btn btn-primary" onclick="closeModal('checkoutOvl')" data-i18n="checkout.done">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ACCOUNT / AUTH MODAL ============ -->
+<div class="ovl" id="acctOvl">
+  <div class="big-modal" style="max-width:440px">
+    <div class="bm-head"><span class="bm-title" data-i18n="auth.title">Account</span><button class="cd-close" onclick="closeModal('acctOvl')" aria-label="Close">×</button></div>
+    <div id="authView">
+      <div class="auth-tabs">
+        <button id="tabLogin" class="active" onclick="authTab('login')" data-i18n="auth.tabLogin">Sign In</button>
+        <button id="tabReg" onclick="authTab('register')" data-i18n="auth.tabRegister">Register</button>
+      </div>
+      <form id="authForm" class="form-grid" novalidate>
+        <div class="field" id="nameField" style="display:none"><label data-i18n="auth.name">Your name</label><input id="auName" type="text" autocomplete="name"></div>
+        <div class="field"><label data-i18n="auth.email">Email address</label><input id="auEmail" type="email" autocomplete="email"></div>
+        <div class="field"><label data-i18n="auth.password">Password</label><input id="auPass" type="password" autocomplete="current-password"></div>
+        <button type="submit" class="btn btn-primary" id="authSubmit" style="width:100%;justify-content:center" data-i18n="auth.login">Sign In</button>
+      </form>
+      <p class="form-msg" id="authMsg"></p>
+      <p class="demo-note" data-i18n="auth.demoNote">Demo mode: your account is stored on this device only.</p>
+    </div>
+    <div id="accountView" style="display:none">
+      <div class="acct-head">
+        <div class="acct-avatar" id="acctAvatar">N</div>
+        <div>
+          <div class="acct-name" id="acctName"></div>
+          <div id="acctMail" style="font-size:12.5px;color:var(--text-dim)"></div>
+        </div>
+      </div>
+      <div class="acct-stats">
+        <div class="acct-stat"><div class="v" id="acctPoints">0</div><div class="k" data-i18n="auth.points">Seedling Points</div></div>
+        <div class="acct-stat"><div class="v" id="acctOrdersN">0</div><div class="k" data-i18n="auth.orders">My Orders</div></div>
+      </div>
+      <div class="acct-orders" id="acctOrders"></div>
+      <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:16px" onclick="signOut()" data-i18n="auth.signout">Sign Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SHARE MODAL ============ -->
+<div class="ovl" id="shareOvl">
+  <div class="big-modal" style="max-width:420px">
+    <div class="bm-head"><span class="bm-title" data-i18n="share.title">Share</span><button class="cd-close" onclick="closeModal('shareOvl')" aria-label="Close">×</button></div>
+    <div class="share-qr"><img id="shareQrImg" alt="QR code"></div>
+    <p class="share-hint" data-i18n="share.qrHint">Scan with WeChat to open this product</p>
+    <div class="share-grid">
+      <button class="share-ch" onclick="shareTo('facebook')"><span class="ic sc-f">f</span><span data-i18n="share.facebook">Facebook</span></button>
+      <button class="share-ch" onclick="shareTo('x')"><span class="ic sc-x">𝕏</span><span data-i18n="share.x">X</span></button>
+      <button class="share-ch" onclick="shareTo('linkedin')"><span class="ic sc-in">in</span><span data-i18n="share.linkedin">LinkedIn</span></button>
+      <button class="share-ch" onclick="shareTo('whatsapp')"><span class="ic sc-wa">✆</span><span data-i18n="share.whatsapp">WhatsApp</span></button>
+      <button class="share-ch" onclick="shareTo('copy')" style="grid-column:1/-1"><span class="ic">🔗</span><span data-i18n="share.copy">Copy link</span></button>
+    </div>
+  </div>
+</div>
 
 <script>
 /* ================= i18n dictionary ================= */
@@ -860,7 +1101,21 @@ const I18N = {
     'toast.lang':'Language changed to English',
     'toast.vote':'Thanks for voting! You earned +5 points.',
     'toast.idea':'Idea submission opens with the full launch — stay tuned!',
-    'toast.nav':'Full navigation coming with the complete store launch.'
+    'toast.nav':'Full navigation coming with the complete store launch.',
+    'nav.cart':'Shopping Cart','nav.account':'Account','shop.share':'Share',
+    'cart.title':'Your Cart','cart.empty':'Your cart is empty','cart.emptyHint':'Add some seedlings and growing gear to get started!','cart.remove':'Remove','cart.subtotal':'Subtotal','cart.total':'Total','cart.shipping':'Shipping','cart.shippingFree':'Calculated at checkout','cart.checkout':'Checkout','cart.continue':'Continue shopping',
+    'checkout.title':'Checkout','checkout.contact':'Contact & Shipping','checkout.name':'Full name','checkout.email':'Email address','checkout.country':'Country / Region','checkout.address':'Shipping address','checkout.payment':'Payment Method',
+    'pay.wechat':'WeChat Pay','pay.alipay':'Alipay','pay.card':'Credit / Debit Card','pay.fps':'FPS / Bank Transfer',
+    'pay.cardNote':'Card payments are processed on our secure payment page (Stripe) at order confirmation.',
+    'checkout.note':'Pre-order: after placing your order, our team confirms payment and live-plant shipping eligibility for your region within 24h.',
+    'checkout.place':'Place Order','checkout.processing':'Processing…','checkout.successTitle':'Order Placed!','checkout.successNote':'Your order has been saved. A confirmation email with payment instructions is on its way.','checkout.orderNo':'Order No.','checkout.done':'Done',
+    'form.errName':'Please enter your full name.','form.errAddr':'Please enter your shipping address.','form.errCountry':'Please select your country / region.',
+    'country.select':'Select…','country.cn':'China','country.hk':'Hong Kong, China','country.sa':'Saudi Arabia','country.us':'United States','country.other':'Other',
+    'auth.title':'Account','auth.tabLogin':'Sign In','auth.tabRegister':'Register','auth.login':'Sign In','auth.register':'Create Account','auth.name':'Your name','auth.email':'Email address','auth.password':'Password','auth.signout':'Sign Out','auth.demoNote':'Demo mode: your account is stored on this device only.','auth.points':'Seedling Points','auth.orders':'My Orders','auth.noOrders':'No orders yet — happy growing! 🌱',
+    'form.errPass':'Password must be at least 6 characters.','form.errExists':'An account with this email already exists — try signing in.','form.errNoUser':'No account found with this email.','form.errWrongPass':'Incorrect password. Please try again.',
+    'toast.regOk':'Account created — 100 welcome points added 🌱','toast.loginOk':'Welcome back, {name}!','toast.signout':'Signed out. See you soon!','toast.orderOk':'Order placed successfully!',
+    'share.title':'Share','share.facebook':'Facebook','share.x':'X','share.linkedin':'LinkedIn','share.whatsapp':'WhatsApp','share.copy':'Copy link','share.copied':'Link copied!','share.qrHint':'Scan with WeChat to open this page','share.site':'Share NAPELL Seedlings',
+    'ord.status':'Pre-order','ord.items':'items'
   },
   zh: {
     'brand.name':'NAPELL SEEDLINGS',
@@ -927,7 +1182,21 @@ const I18N = {
     'toast.lang':'已切换为简体中文',
     'toast.vote':'感谢投票！您获得了 +5 积分。',
     'toast.idea':'创意投稿通道将随正式上线开放，敬请期待！',
-    'toast.nav':'完整导航将随商城全面上线推出。'
+    'toast.nav':'完整导航将随商城全面上线推出。',
+    'nav.cart':'购物车','nav.account':'账户','shop.share':'分享',
+    'cart.title':'我的购物车','cart.empty':'购物车还是空的','cart.emptyHint':'先挑几株咖啡苗和种植装备吧！','cart.remove':'移除','cart.subtotal':'小计','cart.total':'合计','cart.shipping':'运费','cart.shippingFree':'结算时计算','cart.checkout':'去结算','cart.continue':'继续购物',
+    'checkout.title':'结算','checkout.contact':'联系与配送信息','checkout.name':'姓名','checkout.email':'邮箱地址','checkout.country':'国家 / 地区','checkout.address':'收货地址','checkout.payment':'支付方式',
+    'pay.wechat':'微信支付','pay.alipay':'支付宝','pay.card':'信用卡 / 借记卡','pay.fps':'转数快 FPS / 银行转账',
+    'pay.cardNote':'确认订单后将在安全支付页面（Stripe）完成刷卡。',
+    'checkout.note':'预订模式：下单后 24 小时内客服将与您确认付款方式及活体植物在您所在地区的配送资格。',
+    'checkout.place':'提交订单','checkout.processing':'处理中…','checkout.successTitle':'下单成功！','checkout.successNote':'订单已保存，确认邮件与付款指引即将发送至您的邮箱。','checkout.orderNo':'订单号','checkout.done':'完成',
+    'form.errName':'请输入您的姓名。','form.errAddr':'请输入收货地址。','form.errCountry':'请选择国家 / 地区。',
+    'country.select':'请选择…','country.cn':'中国大陆','country.hk':'中国香港','country.sa':'沙特阿拉伯','country.us':'美国','country.other':'其他',
+    'auth.title':'账户','auth.tabLogin':'登录','auth.tabRegister':'注册','auth.login':'登录','auth.register':'立即注册','auth.name':'您的姓名','auth.email':'邮箱地址','auth.password':'密码','auth.signout':'退出登录','auth.demoNote':'演示模式：账户信息仅保存在本设备。','auth.points':'幼苗积分','auth.orders':'我的订单','auth.noOrders':'暂无订单——祝种植愉快！🌱',
+    'form.errPass':'密码至少 6 位。','form.errExists':'该邮箱已注册——请直接登录。','form.errNoUser':'未找到该邮箱的账户。','form.errWrongPass':'密码错误，请重试。',
+    'toast.regOk':'注册成功——已赠送 100 积分 🌱','toast.loginOk':'欢迎回来，{name}！','toast.signout':'已退出登录，再见！','toast.orderOk':'下单成功！',
+    'share.title':'分享','share.facebook':'Facebook','share.x':'X','share.linkedin':'LinkedIn','share.whatsapp':'WhatsApp','share.copy':'复制链接','share.copied':'链接已复制！','share.qrHint':'用微信扫码打开本页面','share.site':'分享 NAPELL Seedlings',
+    'ord.status':'已预订','ord.items':'件商品'
   },
   ar: {
     'brand.name':'NAPELL SEEDLINGS',
@@ -994,7 +1263,21 @@ const I18N = {
     'toast.lang':'تم تغيير اللغة إلى العربية',
     'toast.vote':'شكرًا لتصويتك! حصلت على +5 نقاط.',
     'toast.idea':'سيُفتح باب تقديم الأفكار مع الإطلاق الكامل — ترقّبونا!',
-    'toast.nav':'التنقل الكامل سيأتي مع افتتاح المتجر بالكامل.'
+    'toast.nav':'التنقل الكامل سيأتي مع افتتاح المتجر بالكامل.',
+    'nav.cart':'سلة التسوق','nav.account':'الحساب','shop.share':'مشاركة',
+    'cart.title':'سلة التسوق الخاصة بك','cart.empty':'سلتك فارغة','cart.emptyHint':'أضف بعض شتلات البنّ ومعدات الزراعة للبدء!','cart.remove':'إزالة','cart.subtotal':'المجموع الفرعي','cart.total':'الإجمالي','cart.shipping':'الشحن','cart.shippingFree':'يُحسب عند إتمام الطلب','cart.checkout':'إتمام الطلب','cart.continue':'مواصلة التسوق',
+    'checkout.title':'إتمام الطلب','checkout.contact':'بيانات الاتصال والشحن','checkout.name':'الاسم الكامل','checkout.email':'البريد الإلكتروني','checkout.country':'الدولة / المنطقة','checkout.address':'عنوان الشحن','checkout.payment':'طريقة الدفع',
+    'pay.wechat':'وي تشات باي','pay.alipay':'علي باي','pay.card':'بطاقة ائتمان / خصم','pay.fps':'FPS / تحويل بنكي',
+    'pay.cardNote':'تُعالج مدفوعات البطاقات عبر صفحة الدفع الآمنة لدينا (Stripe) عند تأكيد الطلب.',
+    'checkout.note':'طلب مسبق: بعد تقديم الطلب، يؤكد فريقنا طريقة الدفع وأهلية شحن النباتات الحية لمنطقتك خلال 24 ساعة.',
+    'checkout.place':'تأكيد الطلب','checkout.processing':'جارٍ المعالجة…','checkout.successTitle':'تم تقديم الطلب!','checkout.successNote':'تم حفظ طلبك، ورسالة تأكيد مع تعليمات الدفع في طريقها إليك.','checkout.orderNo':'رقم الطلب','checkout.done':'تم',
+    'form.errName':'يرجى إدخال اسمك الكامل.','form.errAddr':'يرجى إدخال عنوان الشحن.','form.errCountry':'يرجى اختيار الدولة / المنطقة.',
+    'country.select':'اختر…','country.cn':'الصين','country.hk':'هونغ كونغ، الصين','country.sa':'السعودية','country.us':'الولايات المتحدة','country.other':'أخرى',
+    'auth.title':'الحساب','auth.tabLogin':'تسجيل الدخول','auth.tabRegister':'إنشاء حساب','auth.login':'تسجيل الدخول','auth.register':'إنشاء حساب','auth.name':'اسمك','auth.email':'البريد الإلكتروني','auth.password':'كلمة المرور','auth.signout':'تسجيل الخروج','auth.demoNote':'وضع تجريبي: يُحفظ حسابك على هذا الجهاز فقط.','auth.points':'نقاط الشتلات','auth.orders':'طلباتي','auth.noOrders':'لا طلبات بعد — زراعة سعيدة! 🌱',
+    'form.errPass':'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.','form.errExists':'هذا البريد الإلكتروني مسجل بالفعل — جرّب تسجيل الدخول.','form.errNoUser':'لا يوجد حساب بهذا البريد الإلكتروني.','form.errWrongPass':'كلمة المرور غير صحيحة، حاول مجددًا.',
+    'toast.regOk':'تم إنشاء الحساب — أُضيفت 100 نقطة ترحيبية 🌱','toast.loginOk':'مرحبًا بعودتك، {name}!','toast.signout':'تم تسجيل الخروج، إلى اللقاء!','toast.orderOk':'تم تقديم الطلب بنجاح!',
+    'share.title':'مشاركة','share.facebook':'فيسبوك','share.x':'إكس','share.linkedin':'لينكدإن','share.whatsapp':'واتساب','share.copy':'نسخ الرابط','share.copied':'تم نسخ الرابط!','share.qrHint':'امسح بـ وي تشات لفتح هذه الصفحة','share.site':'شارك NAPELL Seedlings',
+    'ord.status':'طلب مسبق','ord.items':'عناصر'
   }
 };
 
@@ -1056,9 +1339,11 @@ function showToast(msg){
 }
 
 function addToCart(key){
-  const dict = I18N[currentLang || 'en'];
-  const name = dict[key] || 'Item';
-  showToast(name + ' — ' + dict['toast.cart']);
+  const p = PRODUCTS.find(x=>x.key===key);
+  if(!p) return;
+  cart[p.id] = (cart[p.id]||0) + 1;
+  saveCart(); renderCart();
+  showToast(t(p.key) + ' — ' + t('toast.cart'));
 }
 
 function vote(btn){
@@ -1085,6 +1370,258 @@ document.getElementById('newsletterForm').addEventListener('submit', function(e)
   msg.textContent = dict['form.success']; msg.classList.add('success');
   input.value = '';
 });
+
+/* ================= commerce: products / cart / auth / checkout / share ================= */
+const PRODUCTS = [
+  {id:'p1', key:'shop.p1.name', price:38,   icon:'🌱', thumb:'pt-1'},
+  {id:'p2', key:'shop.p2.name', price:1290, icon:'🛠️', thumb:'pt-2'},
+  {id:'p3', key:'shop.p3.name', price:24,   icon:'🧪', thumb:'pt-3'},
+  {id:'p4', key:'shop.p4.name', price:59,   icon:'☕', thumb:'pt-4'}
+];
+function t(k){ const d = I18N[currentLang||'en']; return d[k]!==undefined ? d[k] : k; }
+function prod(id){ return PRODUCTS.find(p=>p.id===id); }
+
+/* ---- cart (localStorage) ---- */
+let cart = {};
+try{ cart = JSON.parse(localStorage.getItem('napell-cart')) || {}; }catch(e){ cart = {}; }
+function saveCart(){ localStorage.setItem('napell-cart', JSON.stringify(cart)); updateCartBadge(); }
+function updateCartBadge(){
+  const n = Object.values(cart).reduce((a,b)=>a+b,0);
+  const badge = document.getElementById('cartBadge');
+  badge.textContent = n;
+  badge.style.display = n>0 ? 'flex' : 'none';
+  if(n>0){ badge.classList.remove('bump'); void badge.offsetWidth; badge.classList.add('bump'); }
+}
+function changeQty(id,d){
+  if(!cart[id]) return;
+  cart[id] += d;
+  if(cart[id] <= 0) delete cart[id];
+  saveCart(); renderCart();
+}
+function removeItem(id){ delete cart[id]; saveCart(); renderCart(); }
+function cartTotal(){ return Object.entries(cart).reduce((s,[id,q])=>s + prod(id).price*q, 0); }
+function renderCart(){
+  const box = document.getElementById('cartItems'); if(!box) return;
+  const ids = Object.keys(cart);
+  const foot = document.getElementById('cartFoot');
+  if(!ids.length){
+    foot.style.display = 'none';
+    box.innerHTML = '<div class="cd-empty"><div class="big">🪴</div><p style="font-weight:700;color:var(--text)">'+t('cart.empty')+'</p><p style="font-size:13px;margin-top:6px">'+t('cart.emptyHint')+'</p></div>';
+    return;
+  }
+  foot.style.display = 'block';
+  box.innerHTML = ids.map(id=>{
+    const p = prod(id), q = cart[id];
+    return '<div class="cd-item">'+
+      '<div class="cd-thumb '+p.thumb+'">'+p.icon+'</div>'+
+      '<div class="cd-info">'+
+        '<div class="cd-name">'+t(p.key)+'</div>'+
+        '<div class="cd-price">$'+p.price.toFixed(2)+' × '+q+' = $'+(p.price*q).toFixed(2)+'</div>'+
+        '<div class="cd-ctrl">'+
+          '<button class="qty-btn" onclick="changeQty(\''+id+'\',-1)" aria-label="minus">−</button>'+
+          '<span class="qty-num">'+q+'</span>'+
+          '<button class="qty-btn" onclick="changeQty(\''+id+'\',1)" aria-label="plus">+</button>'+
+          '<button class="cd-remove" onclick="removeItem(\''+id+'\')">'+t('cart.remove')+'</button>'+
+        '</div>'+
+      '</div></div>';
+  }).join('');
+  document.getElementById('cartSubtotal').textContent = '$'+cartTotal().toFixed(2);
+  document.getElementById('cartTotalEl').textContent = '$'+cartTotal().toFixed(2);
+}
+function openCart(){
+  renderCart();
+  document.getElementById('cartOverlay').classList.add('show');
+  document.getElementById('cartDrawer').classList.add('open');
+}
+function closeCart(){
+  document.getElementById('cartOverlay').classList.remove('show');
+  document.getElementById('cartDrawer').classList.remove('open');
+}
+function closeModal(id){ document.getElementById(id).classList.remove('show'); }
+
+/* ---- auth (demo, device-local) ---- */
+function getUsers(){ try{ return JSON.parse(localStorage.getItem('napell-users')) || []; }catch(e){ return []; } }
+function saveUsers(u){ localStorage.setItem('napell-users', JSON.stringify(u)); }
+function getSession(){ try{ return JSON.parse(localStorage.getItem('napell-session')); }catch(e){ return null; } }
+function setSession(s){ s ? localStorage.setItem('napell-session', JSON.stringify(s)) : localStorage.removeItem('napell-session'); refreshAuthDot(); }
+function getPoints(email){ const p = JSON.parse(localStorage.getItem('napell-points')||'{}'); return p[email]||0; }
+function addPoints(email,n){ const p = JSON.parse(localStorage.getItem('napell-points')||'{}'); p[email] = (p[email]||0)+n; localStorage.setItem('napell-points', JSON.stringify(p)); }
+function refreshAuthDot(){ document.getElementById('accountBtn').classList.toggle('logged', !!getSession()); }
+let authMode = 'login';
+function authTab(mode){
+  authMode = mode;
+  document.getElementById('tabLogin').classList.toggle('active', mode==='login');
+  document.getElementById('tabReg').classList.toggle('active', mode==='register');
+  document.getElementById('nameField').style.display = mode==='register' ? 'block' : 'none';
+  document.getElementById('authSubmit').textContent = t(mode==='login' ? 'auth.login' : 'auth.register');
+  const msg = document.getElementById('authMsg'); msg.className='form-msg'; msg.textContent='';
+}
+function openAccount(){
+  const s = getSession();
+  document.getElementById('authView').style.display = s ? 'none' : 'block';
+  document.getElementById('accountView').style.display = s ? 'block' : 'none';
+  if(s){
+    document.getElementById('acctAvatar').textContent = (s.name||'N').charAt(0).toUpperCase();
+    document.getElementById('acctName').textContent = s.name;
+    document.getElementById('acctMail').textContent = s.email;
+    document.getElementById('acctPoints').textContent = getPoints(s.email);
+    const orders = getOrders().filter(o=>o.email===s.email);
+    document.getElementById('acctOrdersN').textContent = orders.length;
+    document.getElementById('acctOrders').innerHTML = orders.length
+      ? orders.slice().reverse().map(o=>'<div class="ord-row"><span class="oid">'+o.id+'</span><span>'+o.date+' · '+o.items+' '+t('ord.items')+' · $'+o.total.toFixed(2)+'</span><span class="ost">'+t('ord.status')+'</span></div>').join('')
+      : '<p style="text-align:center;color:var(--text-dim);font-size:13px;padding:14px 0">'+t('auth.noOrders')+'</p>';
+  } else {
+    authTab('login');
+  }
+  document.getElementById('acctOvl').classList.add('show');
+}
+function signOut(){ setSession(null); showToast(t('toast.signout')); openAccount(); }
+document.getElementById('authForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const dict = I18N[currentLang||'en'];
+  const msg = document.getElementById('authMsg'); msg.className='form-msg'; msg.textContent='';
+  const email = document.getElementById('auEmail').value.trim().toLowerCase();
+  const pass  = document.getElementById('auPass').value;
+  const name  = document.getElementById('auName').value.trim();
+  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  ['auEmail','auPass','auName'].forEach(id=>document.getElementById(id).classList.remove('err'));
+  if(!validEmail){ document.getElementById('auEmail').classList.add('err'); msg.textContent = dict['form.errInvalid']; msg.classList.add('error'); return; }
+  if(authMode==='register'){
+    if(!name){ document.getElementById('auName').classList.add('err'); msg.textContent = dict['form.errName']; msg.classList.add('error'); return; }
+    if(pass.length < 6){ document.getElementById('auPass').classList.add('err'); msg.textContent = dict['form.errPass']; msg.classList.add('error'); return; }
+    const users = getUsers();
+    if(users.some(u=>u.email===email)){ document.getElementById('auEmail').classList.add('err'); msg.textContent = dict['form.errExists']; msg.classList.add('error'); return; }
+    users.push({name, email, pass}); saveUsers(users);
+    addPoints(email, 100);
+    setSession({name, email});
+    showToast(dict['toast.regOk']);
+    openAccount();
+  } else {
+    const user = getUsers().find(u=>u.email===email);
+    if(!user){ document.getElementById('auEmail').classList.add('err'); msg.textContent = dict['form.errNoUser']; msg.classList.add('error'); return; }
+    if(user.pass !== pass){ document.getElementById('auPass').classList.add('err'); msg.textContent = dict['form.errWrongPass']; msg.classList.add('error'); return; }
+    setSession({name:user.name, email:user.email});
+    showToast(dict['toast.loginOk'].replace('{name}', user.name));
+    openAccount();
+  }
+});
+
+/* ---- checkout ---- */
+let payMethod = 'wechat';
+function selectPay(m){
+  payMethod = m;
+  document.querySelectorAll('#payGroup .pay-opt').forEach(el=>el.classList.toggle('selected', el.dataset.pay===m));
+  document.getElementById('payNote').textContent = t(m==='card' ? 'pay.cardNote' : 'checkout.note');
+}
+function getOrders(){ try{ return JSON.parse(localStorage.getItem('napell-orders')) || []; }catch(e){ return []; } }
+function openCheckout(){
+  if(!Object.keys(cart).length){ openCart(); return; }
+  const s = getSession();
+  if(s){
+    document.getElementById('coName').value = s.name;
+    document.getElementById('coEmail').value = s.email;
+  }
+  document.getElementById('orderSummary').innerHTML = Object.entries(cart).map(([id,q])=>{
+    const p = prod(id);
+    return '<b>'+t(p.key)+'</b> × '+q;
+  }).join(' · ') + ' — <b>$'+cartTotal().toFixed(2)+'</b>';
+  document.getElementById('checkoutForm').style.display = 'flex';
+  document.getElementById('checkoutForm').style.flexDirection = 'column';
+  document.getElementById('checkoutSuccess').style.display = 'none';
+  closeCart();
+  document.getElementById('checkoutOvl').classList.add('show');
+}
+document.getElementById('checkoutForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const dict = I18N[currentLang||'en'];
+  const name = document.getElementById('coName');
+  const email = document.getElementById('coEmail');
+  const country = document.getElementById('coCountry');
+  const addr = document.getElementById('coAddr');
+  [name,email,country,addr].forEach(el=>el.classList.remove('err'));
+  let firstErr = null;
+  if(!name.value.trim()){ name.classList.add('err'); firstErr = firstErr || dict['form.errName']; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())){ email.classList.add('err'); firstErr = firstErr || dict['form.errInvalid']; }
+  if(!country.value){ country.classList.add('err'); firstErr = firstErr || dict['form.errCountry']; }
+  if(!addr.value.trim()){ addr.classList.add('err'); firstErr = firstErr || dict['form.errAddr']; }
+  if(firstErr){ showToast(firstErr); return; }
+  const btn = document.getElementById('coSubmit');
+  btn.disabled = true; btn.textContent = t('checkout.processing');
+  setTimeout(()=>{
+    const s = getSession();
+    const order = {
+      id: 'NS-' + Date.now().toString(36).toUpperCase(),
+      date: new Date().toISOString().slice(0,10),
+      email: s ? s.email : email.value.trim().toLowerCase(),
+      name: name.value.trim(), country: country.value, method: payMethod,
+      items: Object.values(cart).reduce((a,b)=>a+b,0), total: cartTotal()
+    };
+    const orders = getOrders(); orders.push(order);
+    localStorage.setItem('napell-orders', JSON.stringify(orders));
+    if(s) addPoints(s.email, Math.floor(order.total));
+    cart = {}; saveCart(); renderCart();
+    btn.disabled = false; btn.textContent = t('checkout.place');
+    document.getElementById('checkoutForm').style.display = 'none';
+    document.getElementById('orderIdBox').textContent = t('checkout.orderNo') + ': ' + order.id;
+    document.getElementById('successItems').textContent = order.items + ' ' + t('ord.items') + ' · $' + order.total.toFixed(2) + ' · ' + t('pay.'+order.method);
+    document.getElementById('checkoutSuccess').style.display = 'block';
+    showToast(t('toast.orderOk'));
+  }, 900);
+});
+
+/* ---- share (WeChat QR + social links) ---- */
+let shareCtx = { url: location.href.split('#')[0], text: 'NAPELL Seedlings™' };
+function openShare(pid){
+  const base = location.href.split('#')[0];
+  shareCtx = pid
+    ? { url: base + '#' + pid, text: t(prod(pid).key) + ' — NAPELL Seedlings™' }
+    : { url: base, text: t('brand.name') + '™' };
+  const img = document.getElementById('shareQrImg');
+  img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + encodeURIComponent(shareCtx.url);
+  document.getElementById('shareOvl').classList.add('show');
+}
+function shareTo(ch){
+  const u = encodeURIComponent(shareCtx.url), x = encodeURIComponent(shareCtx.text);
+  let link = null;
+  if(ch==='facebook') link = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+  if(ch==='x')        link = 'https://twitter.com/intent/tweet?url=' + u + '&text=' + x;
+  if(ch==='linkedin') link = 'https://www.linkedin.com/sharing/share-offsite/?url=' + u;
+  if(ch==='whatsapp') link = 'https://api.whatsapp.com/send?text=' + x + '%20' + u;
+  if(link){ window.open(link, '_blank', 'noopener,width=640,height=560'); return; }
+  if(ch==='copy'){
+    const done = ()=>showToast(t('share.copied'));
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(shareCtx.url).then(done).catch(()=>fallbackCopy(shareCtx.url, done));
+    } else { fallbackCopy(shareCtx.url, done); }
+  }
+}
+function fallbackCopy(txt, done){
+  const ta = document.createElement('textarea');
+  ta.value = txt; document.body.appendChild(ta);
+  ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} ta.remove();
+}
+
+/* ---- global init ---- */
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){
+    closeCart();
+    ['checkoutOvl','acctOvl','shareOvl'].forEach(closeModal);
+  }
+});
+(function hashFocus(){
+  const m = location.hash.match(/^#(p[1-4])$/);
+  if(m){
+    const el = document.getElementById(m[1]);
+    if(el) setTimeout(()=>{
+      el.scrollIntoView({behavior:'smooth', block:'center'});
+      el.classList.add('flash');
+      setTimeout(()=>el.classList.remove('flash'), 4000);
+    }, 400);
+  }
+})();
+refreshAuthDot();
+updateCartBadge();
+renderCart();
 
 /* ================= simulated live futures ticker ================= */
 (function ticker(){
